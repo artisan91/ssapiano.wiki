@@ -16,7 +16,7 @@ let key = event.currentTarget;
 // 진동수를 갖고있는 변수 : noteValues (ex. C3: 130.81)
 ```
 
-3. 해당 진동수로 전기진동을 일으키는 Oscillator와 GainNode를 생성한다. 음을 설정한다.[HTML5 Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
+3. 해당 진동수로 전기진동을 일으키는 Oscillator와 GainNode를 생성한다. Oscillator의 진동수를 설정한다. [HTML5 Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
 ```javascript
 o = audioCtx.createOscillator();
 g = audioCtx.createGain();
