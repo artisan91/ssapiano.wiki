@@ -37,7 +37,22 @@ keys = document.querySelectorAll('.key');
 registerMousedownPlay(keys);
 ```
 
-이 때 기존 건반들의 eventListener는 삭제될까?
+이 때 기존 건반들의 eventListener는 메모리에서 삭제될까?
 
-결론부터 말하자면 Yes다.
+결론부터 말하자면 **Yes**다.
+
+우선 JavaScript는 고급언어로, Garbage Collection이라는 자동 메모리 관리 기법을 사용한다. [자바스크립트의 메모리관리](https://developer.mozilla.org/ko/docs/Web/JavaScript/Memory_Management)
+
+메모리 생존주기는 다음과 같다.
+1. 필요할때 할당한다.
+2. 사용한다. (읽기, 쓰기)
+3. 필요없어지면 해제한다. 
+
+Garbage Collector는 "더 이상 필요없는 객체"를 "어떤 다른 오브젝트도 참조하지 않는 오브젝트" (참조-세기, Reference-Counting), 또는 "닿을 수 없는 오브젝트" (표시하고-쓸기, Mark-and-sweep, 2012년 이후 브라우저들의 가비지컬렉션에서 사용)로 정의한다. 즉, HTML 요소(ex. div 변수)와 이벤트 핸들러가 roots로 부터 닿을 수 없어지면 가비지 콜렉션이 일어난다.
+
+
+
+그렇다면 건반을 재배치하면 기존의 eventListener는 "닿을 수 없는 오브젝트"가 될까?
+
+답은 Yes다.
 
